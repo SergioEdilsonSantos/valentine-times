@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Valentine Times</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Playfair+Display:wght@400;700&family=Source+Serif+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            font-family: 'Source Serif Pro', serif;
+        }
+        
+        .valentine-card {
+            width: 100%;
+            max-width: 1100px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #ddd;
+        }
+        
+        /* Página de portada simplificada */
+        .cover-page {
+            height: 600px;
+            background: linear-gradient(to bottom, #8B0000, #B22222);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 40px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .heart-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .main-heart {
+            font-size: 120px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            animation: heartbeat 2s infinite;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        
+        .main-heart:hover {
+            transform: scale(1.2);
+            color: #FFD700;
+        }
+        
+        .click-instruction {
+            font-size: 22px;
+            color: white;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 25px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            margin-top: 10px;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+        }
+        
+        .cover-message {
+            margin-top: 30px;
+            max-width: 600px;
+        }
+        
+        .cover-message h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1.5px;
+        }
+        
+        .cover-message p {
+            font-size: 18px;
+            line-height: 1.6;
+            opacity: 0.9;
+            font-family: 'Libre Baskerville', serif;
+        }
+        
+        .cover-signature {
+            margin-top: 30px;
+            font-style: italic;
+            font-size: 16px;
+            opacity: 0.9;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            padding-top: 15px;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        /* Contenido principal con formato de periódico */
+        .main-content {
+            display: none;
+            background-color: #f9f9f9;
+        }
+        
+        .main-content.show {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+        
+        /* Cabecera del periódico */
+        .newspaper-header {
+            background-color: #8B0000;
+            color: white;
+            padding: 20px 40px;
+            border-bottom: 4px solid #FFD700;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .newspaper-title {
+            font-size: 42px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        
+        .newspaper-subtitle {
+            font-size: 16px;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        
+        .newspaper-date {
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            padding-top: 10px;
+            display: inline-block;
+        }
+        
+        /* Contenido del periódico */
+        .newspaper-content {
+            padding: 30px 40px;
+            column-count: 2;
+            column-gap: 40px;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        @media (max-width: 768px) {
+            .newspaper-content {
+                column-count: 1;
+                padding: 20px;
+            }
+        }
+        
+        /* Estilos para las páginas del periódico */
+        .page {
+            display: none;
+            min-height: 500px;
+            animation: fadeIn 0.8s ease;
+            background-color: #fff;
+            padding-bottom: 40px;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Estilo para la primera página (portada del periódico) */
+        .front-page {
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .headline {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: bold;
+            color: #8B0000;
+            margin: 30px 0 20px;
+            line-height: 1.2;
+            text-align: center;
+            border-bottom: 2px solid #8B0000;
+            padding-bottom: 15px;
+        }
+        
+        .subheadline {
+            font-size: 22px;
+            color: #555;
+            text-align: center;
+            margin-bottom: 30px;
+            font-style: italic;
+            font-weight: 300;
+        }
+        
+        .byline {
+            font-size: 14px;
+            color: #777;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 15px;
+        }
+        
+        .article-content {
+            margin-bottom: 30px;
+        }
+        
+        .article-content p {
+            margin-bottom: 20px;
+            text-align: justify;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+        
+        .pull-quote {
+            font-size: 24px;
+            color: #8B0000;
+            font-style: italic;
+            border-left: 4px solid #FFD700;
+            padding: 20px 30px;
+            margin: 30px 0;
+            background-color: #f9f9f9;
+            font-family: 'Libre Baskerville', serif;
+        }
+        
+        /* SECCIONES PARA FOTOS */
+        .photo-section {
+            margin: 30px 0;
+            break-inside: avoid;
+        }
+        
+        .photo-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            border: 2px dashed #8B0000;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-placeholder:hover {
+            background: linear-gradient(135deg, #e8e8e8, #d8d8d8);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .photo-placeholder i {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: #8B0000;
+            opacity: 0.7;
+        }
+        
+        .photo-placeholder span {
+            font-size: 16px;
+            text-align: center;
+            max-width: 80%;
+        }
+        
+        .photo-uploaded {
+            background-size: cover;
+            background-position: center;
+            border: 2px solid #8B0000;
+        }
+        
+        .photo-uploaded i, .photo-uploaded span {
+            display: none;
+        }
+        
+        .photo-caption {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+            text-align: center;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #eee;
+        }
+        
+        .photo-caption-input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 8px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-size: 14px;
+            font-family: 'Source Serif Pro', serif;
+        }
+        
+        /* Galería de fotos */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+            break-inside: avoid;
+        }
+        
+        .gallery-item {
+            height: 200px;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            border: 2px dashed #8B0000;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-item:hover {
+            background: linear-gradient(135deg, #e8e8e8, #d8d8d8);
+            transform: translateY(-3px);
+        }
+        
+        .gallery-item i {
+            font-size: 40px;
+            margin-bottom: 10px;
+            color: #8B0000;
+            opacity: 0.7;
+        }
+        
+        .gallery-item span {
+            font-size: 14px;
+            text-align: center;
+            max-width: 90%;
+        }
+        
+        /* Página 2: Razones (estilo de columna) */
+        .reasons-page .newspaper-content {
+            padding-top: 20px;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: #8B0000;
+            margin: 20px 0;
+            border-bottom: 2px solid #FFD700;
+            padding-bottom: 10px;
+        }
+        
+        .reasons-list {
+            list-style-type: none;
+            margin-bottom: 30px;
+        }
+        
+        .reason-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 3px solid #8B0000;
+            background-color: #f9f9f9;
+            break-inside: avoid;
+        }
+        
+        .reason-number {
+            font-weight: bold;
+            color: #8B0000;
+            font-size: 18px;
+            margin-right: 10px;
+        }
+        
+        .signs-section {
+            background-color: #f5f5f5;
+            padding: 25px;
+            border-radius: 5px;
+            margin-top: 30px;
+            border: 1px solid #ddd;
+            break-inside: avoid;
+        }
+        
+        .signs-title {
+            color: #8B0000;
+            font-size: 22px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .signs-list {
+            list-style-type: none;
+        }
+        
+        .sign-item {
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: white;
+            border-radius: 3px;
+            border-left: 2px solid #FFD700;
+        }
+        
+        .kerry-signature {
+            text-align: right;
+            margin-top: 25px;
+            font-weight: bold;
+            color: #8B0000;
+            font-size: 16px;
+            font-style: italic;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+        }
+        
+        /* Página 3: La gran pregunta */
+        .question-page {
+            text-align: center;
+        }
+        
+        .big-question {
+            font-size: 36px;
+            color: #8B0000;
+            margin-bottom: 25px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .heart-in-hand {
+            font-size: 80px;
+            color: #8B0000;
+            margin: 30px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .answer-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .answer-btn {
+            background-color: #8B0000;
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 3px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 300px;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+            border-bottom: 4px solid #5a0000;
+        }
+        
+        .answer-btn:hover {
+            background-color: #a52a2a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Página 4: Confirmación */
+        .confirmation-page {
+            text-align: center;
+            padding: 50px 30px;
+        }
+        
+        .confirmation-title {
+            color: #8B0000;
+            font-size: 42px;
+            margin-bottom: 30px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .confirmed-heart {
+            font-size: 100px;
+            color: #8B0000;
+            margin: 30px 0;
+            animation: pulse 2s infinite;
+        }
+        
+        .signature-aj {
+            font-size: 28px;
+            color: #8B0000;
+            margin: 30px 0;
+            font-weight: bold;
+            font-family: 'Libre Baskerville', serif;
+        }
+        
+        .thank-you {
+            font-size: 22px;
+            color: #555;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+        
+        /* Navegación */
+        .page-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding: 0 40px 20px;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+        
+        .nav-btn {
+            background-color: #8B0000;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 3px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+        }
+        
+        .nav-btn:hover {
+            background-color: #a52a2a;
+            transform: translateY(-3px);
+        }
+        
+        .page-indicator {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            padding-bottom: 10px;
+        }
+        
+        .page-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ccc;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .page-dot.active {
+            background-color: #8B0000;
+            transform: scale(1.2);
+        }
+        
+        .newspaper-footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+            font-family: 'Playfair Display', serif;
+            border-top: 3px solid #8B0000;
+        }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Estilos responsivos */
+        @media (max-width: 768px) {
+            .valentine-card {
+                border-radius: 3px;
+            }
+            
+            .cover-page {
+                height: 500px;
+                padding: 20px;
+            }
+            
+            .main-heart {
+                font-size: 80px;
+            }
+            
+            .click-instruction {
+                font-size: 18px;
+                padding: 8px 20px;
+            }
+            
+            .cover-message h1 {
+                font-size: 28px;
+            }
+            
+            .newspaper-title {
+                font-size: 32px;
+            }
+            
+            .headline {
+                font-size: 36px;
+            }
+            
+            .answer-btn {
+                min-width: 250px;
+                font-size: 18px;
+                padding: 15px 25px;
+            }
+            
+            .big-question {
+                font-size: 28px;
+            }
+            
+            .newspaper-content {
+                padding: 20px;
+            }
+            
+            .page-navigation {
+                padding: 0 20px 20px;
+            }
+            
+            .photo-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Modal para subir fotos */
+        .photo-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        .modal-content h3 {
+            color: #8B0000;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-btn {
+            background-color: #8B0000;
+            color: white;
+        }
+        
+        .cancel-btn {
+            background-color: #666;
+            color: white;
+        }
+        
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Instrucciones para fotos */
+        .photo-instructions {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Modal para subir fotos -->
+    <div class="photo-modal" id="photoModal">
+        <div class="modal-content">
+            <h3>Subir una Foto</h3>
+            <p>Selecciona una foto para agregar a tu periódico de San Valentín.</p>
+            <p class="photo-instructions">Puedes subir una foto desde tu computadora o usar una URL de imagen.</p>
+            
+            <div style="margin: 20px 0;">
+                <input type="file" id="photoUpload" accept="image/*" style="display: none;">
+                <button class="modal-btn upload-btn" id="selectFileBtn">
+                    <i class="fas fa-upload"></i> Seleccionar Archivo
+                </button>
+            </div>
+            
+            <div style="margin: 20px 0;">
+                <p>O ingresa una URL de imagen:</p>
+                <input type="text" id="photoUrl" placeholder="https://ejemplo.com/foto.jpg" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; margin-top: 10px;">
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="modal-btn upload-btn" id="savePhotoBtn">
+                    <i class="fas fa-save"></i> Guardar Foto
+                </button>
+                <button class="modal-btn cancel-btn" id="cancelPhotoBtn">
+                    <i class="fas fa-times"></i> Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="valentine-card">
+        <!-- Página de portada simplificada -->
+        <div class="cover-page" id="coverPage">
+            <div class="heart-container">
+                <div class="main-heart" id="mainHeart">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="click-instruction">Hazme clic para abrir la edición especial</div>
+            </div>
+            
+            <div class="cover-message">
+                <h1>Te tengo una sorpresa</h1>
+                <p>Para descubrirla da click sobre el corazón</p>
+                
+                <div class="cover-signature">
+                    <p></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contenido principal con formato de periódico -->
+        <div class="main-content" id="mainContent">
+            <!-- Cabecera del periódico -->
+            <div class="newspaper-header">
+                <div class="newspaper-title">The Valentine Times</div>
+                <div class="newspaper-subtitle">EDICIÓN ESPECIAL DE SAN VALENTÍN</div>
+                <div class="newspaper-date">VIERNES, 14 DE FEBRERO DE 2026 - 25 CENTAVOS</div>
+            </div>
+            
+            <!-- Página 1: Valentine Edition (Portada del periódico) -->
+            <div class="page front-page active" id="page1">
+                <div class="newspaper-content">
+                    <h1 class="headline">QUIERES SER MI SAN VALENTIN?</h1>
+                    <div class="subheadline">Una historia de amor que merece ser contada en primera plana</div>
+                    <div class="byline">POR Edilson | EDICIÓN ESPECIAL PARA LA PERSONA MÁS IMPORTANTE</div>
+                    
+                    <div class="article-content">
+                        <p><strong>21 DE SEPTIEMBRE DE 2023</strong> — En un giro del destino que solo el universo podría orquestar, two caminos se cruzaron para escribir una de las historias más bellas de nuestro tiempo. Hoy, en esta edición especial, tenemos el honor de presentar una propuesta que cambiará el curso de la historia personal de nuestros protagonistas.</p>
+                        
+                        <!-- SECCIÓN DE FOTO 1 -->
+                        <div class="photo-section">
+                            <div class="photo-placeholder" data-photo-id="1">
+                                <i class="fas fa-camera"></i>
+                                <span>Haz clic para agregar una foto especial de nosotros</span>
+                            </div>
+                            <div class="photo-caption">
+                                <input type="text" class="photo-caption-input" placeholder="Escribe un pie de foto para esta imagen..." data-caption-id="1">
+                            </div>
+                        </div>
+                        
+                        <p>Después de que el mundo hiciera su magia y los caminos se cruzaran, quedó claro algo: quiero vivir este 14 de febrero contigo. Mi corazón —la única fuente confiable en estos temas— lo tiene claro desde hace tiempo.</p>
+                        
+                        <div class="pull-quote">
+                            "Quiero un San Valentín a tu lado, lleno de amor, risas sinceras y momentos que se queden grabados en la memoria como las mejores noticias de primera plana."
+                        </div>
+                        
+                        <!-- SECCIÓN DE FOTO 2 -->
+                        <div class="photo-section">
+                            <div class="photo-placeholder" data-photo-id="2">
+                                <i class="fas fa-heart"></i>
+                                <span>Haz clic para agregar una foto de nuestro momento favorito</span>
+                            </div>
+                            <div class="photo-caption">
+                                <input type="text" class="photo-caption-input" placeholder="Escribe un pie de foto para esta imagen..." data-caption-id="2">
+                            </div>
+                        </div>
+                        
+                        <p>La evidencia es abrumadora: cada momento compartido, cada sonrisa intercambiada, cada complicidad construida apunta hacia una conclusión inevitable. Los datos recopilados por nuestro departamento de investigación emocional son concluyentes: esta conexión es única, especial y merece ser celebrada en grande.</p>
+                        
+                        <p><strong>MARGOTH Y EDILSON JUNTOS POR SIEMPRE</strong> — Este podría ser el titular de mañana si la misión es aceptada. La distribución de esta edición es exclusiva para la persona más especial, con un mensaje claro y directo que trasciende las barreras del tiempo y el espacio.</p>
+                        
+                        <p>¿Aceptas la misión de ser mi San Valentín? Esta no es una pregunta cualquiera. Es una invitación a escribir juntos la próxima gran historia, a llenar las páginas en blanco de nuestro futuro con momentos memorables, y a convertir cada día ordinario en una edición especial digna de portada.</p>
+                    </div>
+                    
+                    <div class="mission-question" style="text-align: center; background-color: #f5f5f5; padding: 25px; border: 2px dashed #8B0000; margin: 30px 0; font-size: 22px; color: #8B0000; font-weight: bold;">
+                        ¿ACEPTAS LA MISIÓN DE SER MI SAN VALENTÍN?
+                    </div>
+                    
+                    <!-- GALERÍA DE FOTOS -->
+                    <div class="photo-gallery">
+                        <div class="gallery-item" data-photo-id="3">
+                            <i class="fas fa-smile"></i>
+                            <span>Foto de nuestras sonrisas juntos</span>
+                        </div>
+                        <div class="gallery-item" data-photo-id="4">
+                            <i class="fas fa-star"></i>
+                            <span>Nuestro lugar especial</span>
+                        </div>
+                        <div class="gallery-item" data-photo-id="5">
+                            <i class="fas fa-mug-hot"></i>
+                            <span>Un momento casual pero especial</span>
+                        </div>
+                        <div class="gallery-item" data-photo-id="6">
+                            <i class="fas fa-sun"></i>
+                            <span>Un día soleado juntos</span>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-around; margin-top: 30px; flex-wrap: wrap;">
+                        <div style="background-color: #f9f9f9; border: 1px solid #ddd; padding: 20px; width: 45%; min-width: 200px; text-align: center; margin-bottom: 15px; break-inside: avoid;">
+                            <div style="color: #8B0000; font-weight: bold; font-size: 18px; margin-bottom: 10px; border-bottom: 1px solid #8B0000; padding-bottom: 5px;">CUPÓN PARA:</div>
+                            <p style="font-size: 16px;">Una cita caminando juntos en el lugar de tu eleccion</p>
+                            <p style="font-size: 12px; color: #666; margin-top: 10px;">Válido por tiempo indefinido</p>
+                        </div>
+                        <div style="background-color: #f9f9f9; border: 1px solid #ddd; padding: 20px; width: 45%; min-width: 200px; text-align: center; margin-bottom: 15px; break-inside: avoid;">
+                            <div style="color: #8B0000; font-weight: bold; font-size: 18px; margin-bottom: 10px; border-bottom: 1px solid #8B0000; padding-bottom: 5px;">CUPÓN PARA:</div>
+                            <p style="font-size: 16px;">Una tarde de películas y tu snack favorito</p>
+                            <p style="font-size: 12px; color: #666; margin-top: 10px;">Canjeable en cualquier momento</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="page-navigation">
+                    <button class="nav-btn" id="prevBtn" style="visibility: hidden;">
+                        <i class="fas fa-arrow-left"></i> PÁGINA ANTERIOR
+                    </button>
+                    <button class="nav-btn" id="nextBtn">
+                        SIGUIENTE PÁGINA <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Página 2: Razones -->
+            <div class="page reasons-page" id="page2">
+                <div class="newspaper-content">
+                    <h2 class="section-title">05 RAZONES POR LAS QUE ERES INDESCIFRABLE</h2>
+                    <p style="font-style: italic; color: #666; margin-bottom: 20px;">Un análisis exhaustivo revela las cualidades únicas que hacen de esta persona alguien extraordinario.</p>
+                    
+                    <!-- FOTO DE PORTADA PARA RAZONES -->
+                    <div class="photo-section">
+                        <div class="photo-placeholder" data-photo-id="7">
+                            <i class="fas fa-portrait"></i>
+                            <span>Haz clic para agregar tu foto favorita</span>
+                        </div>
+                        <div class="photo-caption">
+                            <input type="text" class="photo-caption-input" placeholder="¿Por qué esta foto es especial para ti?" data-caption-id="7">
+                        </div>
+                    </div>
+                    
+                    <ul class="reasons-list">
+                        <li class="reason-item">
+                            <span class="reason-number">1.</span>
+                            <span class="reason-text">Tienes la sonrisa más linda del universo. Nuestros expertos en estética emocional coinciden: tu sonrisa tiene el poder de iluminar hasta el día más gris.</span>
+                        </li>
+                        
+                        <!-- FOTO MINI ENTRE RAZONES -->
+                        <div class="photo-section" style="margin: 15px 0;">
+                            <div class="photo-placeholder" data-photo-id="8" style="height: 150px;">
+                                <i class="fas fa-smile-beam"></i>
+                                <span>Una foto que muestre esa sonrisa única</span>
+                            </div>
+                            <div class="photo-caption">
+                                <input type="text" class="photo-caption-input" placeholder="Describe por qué amas esta sonrisa..." data-caption-id="8">
+                            </div>
+                        </div>
+                        
+                        <li class="reason-item">
+                            <span class="reason-number">2.</span>
+                            <span class="reason-text">Haces que mi corazón lata más rápido cada vez que te pienso. Datos cardiográficos muestran un aumento del 47% en la frecuencia cardíaca al solo mencionar tu nombre.</span>
+                        </li>
+                        <li class="reason-item">
+                            <span class="reason-number">3.</span>
+                            <span class="reason-text">Contigo, cualquier día se siente especial. Los estudios demuestran que los niveles de serotonina aumentan significativamente en tu presencia.</span>
+                        </li>
+                        <li class="reason-item">
+                            <span class="reason-number">4.</span>
+                            <span class="reason-text">Eres mi persona favorita para compartir momentos. Las estadísticas no mienten: el 100% de los mejores recuerdos del último año incluyen tu participación.</span>
+                        </li>
+                        
+                        <!-- GALERÍA DE RECUERDOS -->
+                        <div class="photo-gallery" style="margin: 20px 0;">
+                            <div class="gallery-item" data-photo-id="9">
+                                <i class="fas fa-memory"></i>
+                                <span>Un recuerdo especial nuestro</span>
+                            </div>
+                            <div class="gallery-item" data-photo-id="10">
+                                <i class="fas fa-clock"></i>
+                                <span>Un momento que quiero repetir</span>
+                            </div>
+                        </div>
+                        
+                        <li class="reason-item">
+                            <span class="reason-number">5.</span>
+                            <span class="reason-text">No imagino a nadie más a mi lado en este San Valentín. El análisis de compatibilidad arroja un resultado del 99.9%, superando todas las expectativas.</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="signs-section">
+                        <h3 class="signs-title">SEÑALES CIENTÍFICAS DE QUE DEBES DECIR "SÍ"</h3>
+                        <p style="text-align: center; margin-bottom: 20px; color: #555; font-style: italic;">Estudios recientes publicados en el Journal of Romantic Sciences han demostrado que:</p>
+                        
+                        <ul class="signs-list">
+                            <li class="sign-item">
+                                <i class="fas fa-newspaper" style="color: #8B0000; margin-right: 10px;"></i>
+                                <span>Si estás leyendo esto, significa que el destino nos ha unido con una probabilidad del 98.7%.</span>
+                            </li>
+                            <li class="sign-item">
+                                <i class="fas fa-smile" style="color: #8B0000; margin-right: 10px;"></i>
+                                <span>Si has sonreído al menos una vez, es una señal obvia con un coeficiente de certeza de 0.95.</span>
+                            </li>
+                            <li class="sign-item">
+                                <i class="fas fa-star" style="color: #8B0000; margin-right: 10px;"></i>
+                                <span>Si te gusta el romance, somos un match perfecto según el algoritmo de compatibilidad emocional.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- FOTO FINAL PARA FIRMA -->
+                    <div class="photo-section" style="margin-top: 30px;">
+                        <div class="photo-placeholder" data-photo-id="11">
+                            <i class="fas fa-heartbeat"></i>
+                            <span>Una foto que represente nuestro futuro juntos</span>
+                        </div>
+                        <div class="photo-caption">
+                            <input type="text" class="photo-caption-input" placeholder="¿Qué sueñas para nuestro futuro?" data-caption-id="11">
+                        </div>
+                    </div>
+                    
+                    <div class="kerry-signature">— DUKI, Corresponsal de Asuntos del Corazón</div>
+                </div>
+                
+                <div class="page-navigation">
+                    <button class="nav-btn prev-page-btn">
+                        <i class="fas fa-arrow-left"></i> PÁGINA ANTERIOR
+                    </button>
+                    <button class="nav-btn next-page-btn">
+                        SIGUIENTE PÁGINA <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Página 3: La gran pregunta -->
+            <div class="page question-page" id="page3">
+                <div class="newspaper-content" style="column-count: 1; text-align: center;">
+                    <h2 class="headline">LA GRAN PREGUNTA</h2>
+                    <div class="subheadline">Después de analizar los hechos, recopilar datos y comprobar la química innegable entre nosotros...</div>
+                    
+                    <!-- FOTO ESPECIAL PARA LA PREGUNTA -->
+                    <div class="photo-section" style="max-width: 600px; margin: 30px auto;">
+                        <div class="photo-placeholder" data-photo-id="12">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Una foto especial para este momento importante</span>
+                        </div>
+                        <div class="photo-caption">
+                            <input type="text" class="photo-caption-input" placeholder="Esta foto siempre me recordará este momento..." data-caption-id="12">
+                        </div>
+                    </div>
+                    
+                    <div class="article-content">
+                        <p style="font-size: 20px; color: #555; margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                            La investigación ha concluido, los datos han sido verificados y los resultados son incontrovertibles. Después de meses de meticulosa observación y análisis científico de cada interacción, cada mirada y cada momento compartido, hemos llegado a una conclusión que merece ser publicada en letras grandes.
+                        </p>
+                        
+                        <div style="background-color: #f9f9f9; padding: 30px; border: 1px solid #ddd; margin: 30px 0; border-left: 4px solid #8B0000;">
+                            <p style="font-size: 22px; color: #8B0000; margin-bottom: 20px; font-style: italic;">
+                                Así que ahora sí... <br>
+                                con el corazón en la mano <br>
+                                y una sonrisa nerviosa:
+                            </p>
+                            
+                            <div class="heart-in-hand">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            
+                            <!-- FOTO ROMÁNTICA -->
+                            <div class="photo-section" style="margin: 30px auto; max-width: 500px;">
+                                <div class="photo-placeholder" data-photo-id="13">
+                                    <i class="fas fa-romance"></i>
+                                    <span>Una foto que capture nuestro amor</span>
+                                </div>
+                                <div class="photo-caption">
+                                    <input type="text" class="photo-caption-input" placeholder="Lo que esta foto significa para mí..." data-caption-id="13">
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: 30px; padding: 25px; background-color: white; border: 2px dashed #8B0000;">
+                                <div class="big-question">¿QUIERES SER MI SAN VALENTÍN?</div>
+                                <p style="color: #777; margin-top: 10px; font-size: 18px;">Elige tu respuesta (ambas conducen al mismo feliz resultado):</p>
+                            </div>
+                        </div>
+                        
+                        <div class="answer-options">
+                            <button class="answer-btn" id="option1">¡OBVIO, LO ESTABA ESPERANDO!</button>
+                            <button class="answer-btn" id="option2">¡SÍ! ¡POR SUPUESTO!</button>
+                        </div>
+                        
+                        <p style="margin-top: 40px; color: #666; font-style: italic; font-size: 16px;">
+                            Esta edición especial será archivada en los registros históricos como el momento en que una simple pregunta cambió el curso de two vidas para siempre.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="page-navigation">
+                    <button class="nav-btn prev-page-btn">
+                        <i class="fas fa-arrow-left"></i> PÁGINA ANTERIOR
+                    </button>
+                    <button class="nav-btn" style="visibility: hidden;">
+                        SIGUIENTE PÁGINA <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Página 4: Confirmación -->
+            <div class="page confirmation-page" id="page4">
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <h2 class="confirmation-title">CONFIRMADO OFICIALMENTE:</h2>
+                    
+                    <!-- FOTO DE CELEBRACIÓN -->
+                    <div class="photo-section" style="max-width: 600px; margin: 30px auto;">
+                        <div class="photo-placeholder" data-photo-id="14">
+                            <i class="fas fa-glass-cheers"></i>
+                            <span>¡Una foto para celebrar nuestro primer San Valentín!</span>
+                        </div>
+                        <div class="photo-caption">
+                            <input type="text" class="photo-caption-input" placeholder="El comienzo de nuestra historia como San Valentín..." data-caption-id="14">
+                        </div>
+                    </div>
+                    
+                    <div class="confirmed-heart">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    
+                    <div style="background-color: #f9f9f9; padding: 40px; border: 1px solid #ddd; margin: 30px 0;">
+                        <div class="signature-aj">
+                            ERES MI <span style="font-size: 48px; color: #8B0000;">SAN VALENTÍN</span>. <br>
+                            <span style="font-size: 24px; color: #555; margin-top: 10px; display: block;">M - E</span>
+                        </div>
+                        
+                        <!-- GALERÍA DE FUTURO -->
+                        <div class="photo-gallery" style="margin: 30px 0;">
+                            <div class="gallery-item" data-photo-id="15">
+                                <i class="fas fa-calendar-plus"></i>
+                                <span>Nuestros próximos planes juntos</span>
+                            </div>
+                            <div class="gallery-item" data-photo-id="16">
+                                <i class="fas fa-dream"></i>
+                                <span>Un sueño que quiero cumplir contigo</span>
+                            </div>
+                        </div>
+                        
+                        <div class="thank-you">
+                            Gracias por decir que sí. <br>
+                            Prepárate para un día bonito, <br>
+                            sonrisas inevitables <br>
+                            y recuerdos que se van a quedar grabados en la primera plana de nuestra historia.
+                        </div>
+                    </div>
+                    
+                    <!-- FOTO FINAL -->
+                    <div class="photo-section" style="max-width: 700px; margin: 30px auto;">
+                        <div class="photo-placeholder" data-photo-id="17">
+                            <i class="fas fa-infinity"></i>
+                            <span>Una foto que represente nuestro amor infinito</span>
+                        </div>
+                        <div class="photo-caption">
+                            <input type="text" class="photo-caption-input" placeholder="Para siempre y un día más..." data-caption-id="17">
+                        </div>
+                    </div>
+                    
+                    <p style="margin-top: 30px; color: #666; font-style: italic; font-size: 18px;">
+                        Esta noticia será actualizada mañana con los detalles del primer San Valentín juntos, y cada día subsiguiente con nuevas ediciones especiales de nuestra historia en desarrollo.
+                    </p>
+                </div>
+                
+                <div class="page-navigation">
+                    <button class="nav-btn prev-page-btn">
+                        <i class="fas fa-arrow-left"></i> PÁGINA ANTERIOR
+                    </button>
+                    <button class="nav-btn" id="restartBtn" style="background-color: #2E8B57;">
+                        <i class="fas fa-redo"></i> LEER DE NUEVO DESDE EL PRINCIPIO
+                    </button>
+                </div>
+            </div>
+            
+            <div class="page-indicator">
+                <div class="page-dot active" data-page="1"></div>
+                <div class="page-dot" data-page="2"></div>
+                <div class="page-dot" data-page="3"></div>
+                <div class="page-dot" data-page="4"></div>
+            </div>
+            
+            <div class="newspaper-footer">
+                THE VALENTINE TIMES | EDICIÓN ESPECIAL DE SAN VALENTÍN 2025 | TODOS LOS DERECHOS RESERVADOS AL CORAZÓN
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let currentPage = 1;
+        const totalPages = 4;
+        let isCardOpened = false;
+        let currentPhotoId = null;
+        let uploadedPhotos = {};
+        
+        // Referencias a elementos importantes
+        const coverPage = document.getElementById('coverPage');
+        const mainContent = document.getElementById('mainContent');
+        const mainHeart = document.getElementById('mainHeart');
+        const nextBtns = document.querySelectorAll('.next-page-btn, #nextBtn');
+        const prevBtns = document.querySelectorAll('.prev-page-btn');
+        const answerBtns = document.querySelectorAll('.answer-btn');
+        const pageDots = document.querySelectorAll('.page-dot');
+        const restartBtn = document.getElementById('restartBtn');
+        
+        // Elementos del modal de fotos
+        const photoModal = document.getElementById('photoModal');
+        const photoUpload = document.getElementById('photoUpload');
+        const selectFileBtn = document.getElementById('selectFileBtn');
+        const photoUrl = document.getElementById('photoUrl');
+        const savePhotoBtn = document.getElementById('savePhotoBtn');
+        const cancelPhotoBtn = document.getElementById('cancelPhotoBtn');
+        
+        // Función para abrir la tarjeta
+        function openCard() {
+            if (isCardOpened) return;
+            
+            isCardOpened = true;
+            
+            // Efecto en el corazón
+            mainHeart.style.animation = 'none';
+            mainHeart.style.transform = 'scale(1.3)';
+            mainHeart.style.color = '#FFD700';
+            
+            setTimeout(() => {
+                // Crear efecto de destello
+                const flash = document.createElement('div');
+                flash.style.position = 'fixed';
+                flash.style.top = '0';
+                flash.style.left = '0';
+                flash.style.width = '100%';
+                flash.style.height = '100%';
+                flash.style.backgroundColor = 'white';
+                flash.style.opacity = '0';
+                flash.style.zIndex = '1000';
+                flash.style.pointerEvents = 'none';
+                document.body.appendChild(flash);
+                
+                // Animación de destello
+                flash.animate([
+                    { opacity: 0 },
+                    { opacity: 0.8 },
+                    { opacity: 0 }
+                ], {
+                    duration: 500,
+                    easing: 'ease-out'
+                });
+                
+                // Eliminar destello después de la animación
+                setTimeout(() => {
+                    document.body.removeChild(flash);
+                }, 500);
+                
+                // Ocultar la portada y mostrar el contenido principal
+                coverPage.style.opacity = '0';
+                coverPage.style.transform = 'translateY(-20px)';
+                
+                setTimeout(() => {
+                    coverPage.style.display = 'none';
+                    mainContent.classList.add('show');
+                    goToPage(1);
+                    
+                    // Cargar fotos guardadas desde localStorage
+                    loadSavedPhotos();
+                    
+                    // Efecto de confeti de periódico
+                    createNewspaperConfetti();
+                }, 500);
+            }, 800);
+        }
+        
+        // Función para cargar fotos desde localStorage
+        function loadSavedPhotos() {
+            // Cargar todas las fotos guardadas (IDs del 1 al 17)
+            for (let i = 1; i <= 17; i++) {
+                const savedPhoto = localStorage.getItem(`valentinePhoto_${i}`);
+                if (savedPhoto) {
+                    const placeholder = document.querySelector(`[data-photo-id="${i}"]`);
+                    if (placeholder) {
+                        placeholder.style.backgroundImage = `url('${savedPhoto}')`;
+                        placeholder.classList.add('photo-uploaded');
+                        uploadedPhotos[i] = savedPhoto;
+                    }
+                }
+                
+                // Cargar también los pies de foto
+                const savedCaption = localStorage.getItem(`valentineCaption_${i}`);
+                if (savedCaption) {
+                    const captionInput = document.querySelector(`[data-caption-id="${i}"]`);
+                    if (captionInput) {
+                        captionInput.value = savedCaption;
+                    }
+                }
+            }
+            console.log('Fotos cargadas desde localStorage');
+        }
+        
+        // Función para guardar una foto en localStorage
+        function savePhotoToStorage(photoId, photoUrl) {
+            // Guardar la URL de la foto en localStorage
+            localStorage.setItem(`valentinePhoto_${photoId}`, photoUrl);
+            
+            // Guardar también el pie de foto si existe
+            const captionInput = document.querySelector(`[data-caption-id="${photoId}"]`);
+            if (captionInput && captionInput.value.trim() !== '') {
+                localStorage.setItem(`valentineCaption_${photoId}`, captionInput.value);
+            }
+            
+            console.log(`Foto ${photoId} guardada en localStorage`);
+        }
+        
+        // Función para abrir el modal de subida de foto
+        function openPhotoModal(photoId) {
+            currentPhotoId = photoId;
+            photoModal.style.display = 'flex';
+            photoUrl.value = '';
+            photoUpload.value = '';
+        }
+        
+        // Función para cerrar el modal de fotos
+        function closePhotoModal() {
+            photoModal.style.display = 'none';
+            currentPhotoId = null;
+        }
+        
+        // Función para guardar una foto
+        function savePhoto() {
+            if (!currentPhotoId) return;
+            
+            let imageUrl = '';
+            
+            // Verificar si se subió un archivo
+            if (photoUpload.files && photoUpload.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imageUrl = e.target.result;
+                    applyPhotoToPlaceholder(imageUrl);
+                    savePhotoToStorage(currentPhotoId, imageUrl);
+                };
+                reader.readAsDataURL(photoUpload.files[0]);
+            } 
+            // Verificar si se ingresó una URL
+            else if (photoUrl.value.trim() !== '') {
+                imageUrl = photoUrl.value.trim();
+                applyPhotoToPlaceholder(imageUrl);
+                savePhotoToStorage(currentPhotoId, imageUrl);
+            } else {
+                alert('Por favor, selecciona una foto o ingresa una URL de imagen.');
+                return;
+            }
+            
+            closePhotoModal();
+        }
+        
+        // Función para aplicar la foto al placeholder
+        function applyPhotoToPlaceholder(imageUrl) {
+            const placeholder = document.querySelector(`[data-photo-id="${currentPhotoId}"]`);
+            if (placeholder) {
+                placeholder.style.backgroundImage = `url('${imageUrl}')`;
+                placeholder.classList.add('photo-uploaded');
+                
+                // Guardar también en el objeto local
+                uploadedPhotos[currentPhotoId] = imageUrl;
+            }
+        }
+        
+        // Función para cambiar de página
+        function goToPage(pageNumber) {
+            // Ocultar todas las páginas
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Mostrar la página solicitada
+            document.getElementById(`page${pageNumber}`).classList.add('active');
+            
+            // Actualizar los indicadores de página
+            document.querySelectorAll('.page-dot').forEach(dot => {
+                dot.classList.remove('active');
+            });
+            document.querySelector(`.page-dot[data-page="${pageNumber}"]`).classList.add('active');
+            
+            // Actualizar variable de página actual
+            currentPage = pageNumber;
+            
+            // Actualizar visibilidad de botones de navegación
+            updateNavigationButtons();
+        }
+        
+        // Función para actualizar visibilidad de botones de navegación
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            if (prevBtn) {
+                prevBtn.style.visibility = currentPage === 1 ? 'hidden' : 'visible';
+            }
+            
+            if (nextBtn) {
+                nextBtn.style.visibility = currentPage === totalPages ? 'hidden' : 'visible';
+            }
+        }
+        
+        // Función para ir a la siguiente página
+        function nextPage() {
+            if (currentPage < totalPages) {
+                goToPage(currentPage + 1);
+            }
+        }
+        
+        // Función para ir a la página anterior
+        function prevPage() {
+            if (currentPage > 1) {
+                goToPage(currentPage - 1);
+            }
+        }
+        
+        // Función para manejar la respuesta de San Valentín
+        function handleValentineAnswer() {
+            // Guardar la respuesta en localStorage
+            localStorage.setItem('valentineResponse', 'accepted');
+            
+            // Ir a la página de confirmación
+            goToPage(4);
+            
+            // Crear efecto de confeti
+            createNewspaperConfetti();
+            
+            // Mostrar mensaje especial
+            setTimeout(() => {
+                alert("¡NOTICIA DE ÚLTIMA HORA! ¡HISTORIA DE AMOR CONFIRMADA! La edición especial de The Valentine Times anuncia oficialmente el comienzo de una nueva y hermosa historia.");
+            }, 500);
+        }
+        
+        // Función para crear efecto de confeti de periódico
+        function createNewspaperConfetti() {
+            const colors = ['#8B0000', '#B22222', '#FFD700', '#333', '#f5f5f5'];
+            const shapes = ['■', '●', '▲', '✱', '❤'];
+            
+            for (let i = 0; i < 80; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '15px';
+                confetti.style.height = '15px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.top = '0';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.opacity = '0.9';
+                confetti.style.zIndex = '9999';
+                confetti.style.display = 'flex';
+                confetti.style.alignItems = 'center';
+                confetti.style.justifyContent = 'center';
+                confetti.style.fontSize = '10px';
+                confetti.style.fontWeight = 'bold';
+                
+                // Agregar forma o letra aleatoria (simulando trozos de periódico)
+                if (Math.random() > 0.7) {
+                    confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                } else if (Math.random() > 0.5) {
+                    confetti.textContent = ['A', 'M', 'O', 'R', 'S', 'I'][Math.floor(Math.random() * 6)];
+                }
+                
+                document.body.appendChild(confetti);
+                
+                // Animación de confeti
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: 2000 + Math.random() * 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // Eliminar confeti después de la animación
+                animation.onfinish = () => {
+                    confetti.remove();
+                };
+            }
+        }
+        
+        // Event Listeners
+        mainHeart.addEventListener('click', openCard);
+        
+        // Event listeners para los placeholders de fotos
+        document.querySelectorAll('.photo-placeholder, .gallery-item').forEach(placeholder => {
+            placeholder.addEventListener('click', function() {
+                const photoId = this.getAttribute('data-photo-id');
+                openPhotoModal(photoId);
+            });
+        });
+        
+        // Event listeners para los inputs de pies de foto
+        document.querySelectorAll('.photo-caption-input').forEach(input => {
+            input.addEventListener('change', function() {
+                const captionId = this.getAttribute('data-caption-id');
+                localStorage.setItem(`valentineCaption_${captionId}`, this.value);
+            });
+            
+            input.addEventListener('blur', function() {
+                const captionId = this.getAttribute('data-caption-id');
+                localStorage.setItem(`valentineCaption_${captionId}`, this.value);
+            });
+        });
+        
+        // Modal de fotos
+        selectFileBtn.addEventListener('click', () => {
+            photoUpload.click();
+        });
+        
+        savePhotoBtn.addEventListener('click', savePhoto);
+        cancelPhotoBtn.addEventListener('click', closePhotoModal);
+        
+        // Cerrar modal al hacer clic fuera
+        photoModal.addEventListener('click', (e) => {
+            if (e.target === photoModal) {
+                closePhotoModal();
+            }
+        });
+        
+        // Navegación con botones
+        nextBtns.forEach(btn => {
+            btn.addEventListener('click', nextPage);
+        });
+        
+        prevBtns.forEach(btn => {
+            btn.addEventListener('click', prevPage);
+        });
+        
+        // Navegación con puntos
+        pageDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const pageNumber = parseInt(dot.getAttribute('data-page'));
+                goToPage(pageNumber);
+            });
+        });
+        
+        // Respuestas a la pregunta de San Valentín
+        answerBtns.forEach(btn => {
+            btn.addEventListener('click', handleValentineAnswer);
+        });
+        
+        // Botón para reiniciar
+        if (restartBtn) {
+            restartBtn.addEventListener('click', () => {
+                // Preguntar si quiere borrar las fotos también
+                if (confirm("¿Quieres reiniciar el periódico? Puedes mantener las fotos que hayas subido o borrarlas también.")) {
+                    const deletePhotos = confirm("¿Deseas eliminar también todas las fotos subidas?");
+                    
+                    if (deletePhotos) {
+                        // Borrar todas las fotos del localStorage
+                        for (let i = 1; i <= 17; i++) {
+                            localStorage.removeItem(`valentinePhoto_${i}`);
+                            localStorage.removeItem(`valentineCaption_${i}`);
+                        }
+                        
+                        // Reiniciar las fotos en la interfaz
+                        document.querySelectorAll('.photo-placeholder, .gallery-item').forEach(placeholder => {
+                            placeholder.style.backgroundImage = '';
+                            placeholder.classList.remove('photo-uploaded');
+                        });
+                        
+                        // Reiniciar los pies de foto
+                        document.querySelectorAll('.photo-caption-input').forEach(input => {
+                            input.value = '';
+                        });
+                        
+                        uploadedPhotos = {};
+                        
+                        console.log('Todas las fotos han sido eliminadas');
+                    }
+                }
+                
+                // Ocultar contenido principal y mostrar portada
+                mainContent.classList.remove('show');
+                coverPage.style.display = 'flex';
+                
+                // Resetear animaciones
+                setTimeout(() => {
+                    coverPage.style.opacity = '1';
+                    coverPage.style.transform = 'translateY(0)';
+                    mainHeart.style.animation = 'heartbeat 2s infinite';
+                    mainHeart.style.transform = 'scale(1)';
+                    mainHeart.style.color = '#fff';
+                    isCardOpened = false;
+                }, 100);
+            });
+        }
+        
+        // Inicializar navegación
+        updateNavigationButtons();
+        
+        // Agregar teclado de navegación (solo después de abrir la carta)
+        document.addEventListener('keydown', (e) => {
+            if (!isCardOpened) return;
+            
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextPage();
+            } else if (e.key === 'ArrowLeft') {
+                prevPage();
+            } else if (e.key === 'Escape') {
+                closePhotoModal();
+            }
+        });
+        
+        // Efecto especial para el corazón en la página 3
+        const heartInHand = document.querySelector('.heart-in-hand');
+        if (heartInHand) {
+            heartInHand.addEventListener('click', () => {
+                heartInHand.style.animation = 'none';
+                setTimeout(() => {
+                    heartInHand.style.animation = 'heartbeat 1.5s infinite';
+                }, 10);
+            });
+        }
+        
+        // Mensaje inicial de carga
+        window.addEventListener('load', function() {
+            console.log('Página cargada correctamente');
+            console.log('Modo: Solo localStorage (seguro para GitHub Pages)');
+        });
+    </script>
+</body>
+</html>
